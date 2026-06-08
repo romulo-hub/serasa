@@ -1,0 +1,30 @@
+# Ignora a pasta node_modules (dependências do projeto)
+node_modules/
+
+# Ignora os relatórios de testes do Cypress
+cypress/reports/
+cypress/results/
+cypress/videos/
+cypress/screenshots/
+
+# Ignora pastas específicas do Cypress que são geradas automaticamente
+cypress/downloads/
+
+# Ignora o cache do Cypress
+.cypress_cache/
+
+# # Ignora arquivos de configuração locais
+# cypress.env.json
+
+# Ignora arquivos e pastas do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ignora arquivos de log e temporários
+*.log
+*.tmp
+
+# Ignora outros arquivos específicos do sistema
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,38 @@
+name: Executar tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Escolha a pasta a ser executada"
+        required: true
+        default: "pim"
+        type: choice
+        options:
+          - "api"
+          - "pim"
+
+      test_file:
+        description: "Escolha o arquivo de teste"
+        required: true
+        default: "employeeManagement.spec.js"
+        type: choice
+        options:
+          - "jornadaProdutosApi.cy.js"
+          - "employeeManagement.spec.js"
+
+jobs:
+  cypress-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Executar Testes com Cypress Action
+        uses: cypress-io/github-action@v6
+        with:
+          # Define a instalação limpa e segura
+          runCmd: npm ci
+          # Especifica dinamicamente o arquivo escolhido nos inputs da pipeline
+          spec: ${{ github.event.inputs.folder == 'api' && format('cypress/e2e/api/{0}', github.event.inputs.test_file) || format('cypress/e2e/integration/pim/{0}', github.event.inputs.test_file) }}
